@@ -75,6 +75,30 @@
   .coda h3 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 32px); font-style: italic; font-weight: 300; }
   .coda p { margin: 0; }
   .coda .last { margin-top: 16px; font-style: italic; font-size: clamp(20px, 2.2vw, 22px); }
+  .ending { max-width: 700px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) 24px 56px; display: flex; flex-direction: column; gap: 20px;
+    font-size: clamp(18px, 2vw, 20px); line-height: 1.75; color: #CFC5BE; }
+  .ending h2 { margin: 0 0 20px; font-size: clamp(40px, 6vw, 72px); line-height: 1; font-weight: 300; letter-spacing: -0.02em; color: #F7F2EE; }
+  .ending p { margin: 0; }
+  .ending .last { margin-top: 24px; font-style: italic; font-size: clamp(24px, 3vw, 32px); line-height: 1.35; color: #F7F2EE; }
+  .faces { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-top: 24px; }
+  .faces img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); opacity: 0.8; background: #241E1B; }
+  .endnav { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: center; padding: 48px 24px 96px; }
+  .linkbtn { background: none; border: none; min-height: 52px; padding: 14px 0; cursor: pointer; color: #F7F2EE; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+  .zoom { background: none; border: none; padding: 0; cursor: zoom-in; display: block; }
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(15, 12, 11, 0.96); color: #F7F2EE;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 56px 72px 32px; }
+  .lb img { max-width: 100%; max-height: calc(100svh - 150px); width: auto; height: auto; object-fit: contain; display: block; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .lb p { margin: 0; font-style: italic; font-weight: 300; font-size: 18px; text-align: center; color: #CFC5BE; }
+  .lb .x { position: absolute; top: 12px; right: 16px; width: 48px; height: 48px; background: none; border: none; color: #F7F2EE; font-size: 32px; line-height: 1; cursor: pointer; }
+  .lb .arw { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 72px; background: none; border: none; color: #F7F2EE; font-size: 30px; cursor: pointer; opacity: 0.7; }
+  .lb .arw:hover { opacity: 1; }
+  .lb .l { left: 8px; } .lb .r { right: 8px; }
+  @media (max-width: 600px) { .lb { padding: 56px 12px 24px; } .lb .arw { top: auto; bottom: 8px; transform: none; } }
+  .lb.light { background: rgba(255, 255, 255, 0.98); color: #1F1A17; }
+  .lb.light p { color: #3A322D; }
+  .lb.light .x, .lb.light .arw { color: #1F1A17; }
+  .lb.light img { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  body.lbopen { overflow: hidden; }
   img { height: auto; }
   [hidden] { display: none !important; }
 </style>
@@ -108,7 +132,7 @@
 <main id="portrait" hidden>
   <div class="portrait">
     <figure>
-      <img id="pimg" class="fit" alt="" width="1024" height="1024">
+      <button class="zoom fit" id="pzoom"><img id="pimg" alt="" width="1024" height="1024" style="width: 100%"></button>
       <figcaption id="pcap"></figcaption>
     </figure>
     <nav class="pager fit" aria-label="Portretten">
@@ -116,6 +140,19 @@
       <button class="btn solid mono" id="next"></button>
       <button class="btn rose mono" id="restart" hidden></button>
     </nav>
+  </div>
+</main>
+
+<main id="coda" hidden>
+  <div class="ending">
+    <h2 id="eh"></h2>
+    <div id="ep" style="display: flex; flex-direction: column; gap: 20px"></div>
+    <p class="last" id="el"></p>
+  </div>
+  <div class="faces" id="faces" aria-hidden="true"></div>
+  <div class="endnav">
+    <button class="begin mono" id="seeall"></button>
+    <button class="linkbtn mono" id="again"></button>
   </div>
 </main>
 
@@ -130,6 +167,14 @@
     </section>
   </div>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbcap" hidden>
+  <button class="x" id="lbx" aria-label="Sluiten">×</button>
+  <button class="arw l" id="lbl" aria-label="Vorige">‹</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+  <button class="arw r" id="lbr" aria-label="Volgende">›</button>
+</div>
 
 <script>
 (function () {
@@ -151,7 +196,7 @@
       p2: 'Sommigen konden haar daarna niet meer aankijken. Anderen keken recht in de lens, alsof er niets te verbergen viel. Een paar leken het zelf nog niet te weten.',
       p3: 'Onze virtuele cameravrouw legde vast wat er van hun gezicht overbleef. Geen verhaal, geen verantwoording. Alleen een blik.',
       p4: 'Lees de titels goed. Het verschil is klein. Wat erachter zit niet.',
-      begin: 'Begin de reeks →', prev: '← Vorige', next: 'Volgende →', restart: 'Terug naar het begin',
+      close: 'Sluiten', enlarge: 'Vergroot portret', seeAll: 'Bekijk alle portretten', begin: 'Begin de reeks →', prev: '← Vorige', next: 'Volgende →', restart: 'Terug naar het begin',
       gallery: 'Galerij', closeGallery: 'Sluit galerij', portrait: 'Portret', from: 'uit de reeks Ontrouw', nav: 'Portretten'
     },
     en: {
@@ -161,7 +206,7 @@
       p2: 'Some could no longer look at her afterwards. Others looked straight into the lens, as if there was nothing to hide. A few did not seem to know yet themselves.',
       p3: 'Our virtual camerawoman captured what was left of their faces. No story, no justification. Just a look.',
       p4: 'Read the titles carefully. The difference is small. What lies behind it is not.',
-      begin: 'Begin the series →', prev: '← Previous', next: 'Next →', restart: 'Back to the start',
+      close: 'Close', enlarge: 'Enlarge portrait', seeAll: 'See all portraits', begin: 'Begin the series →', prev: '← Previous', next: 'Next →', restart: 'Back to the start',
       gallery: 'Gallery', closeGallery: 'Close gallery', portrait: 'Portrait', from: 'from the series Infidelity', nav: 'Portraits'
     },
     fr: {
@@ -171,7 +216,7 @@
       p2: 'Certains ne pouvaient plus la regarder ensuite. D’autres fixaient l’objectif, comme s’il n’y avait rien à cacher. Quelques-uns semblaient ne pas encore le savoir eux-mêmes.',
       p3: 'Notre photographe virtuelle a saisi ce qui restait de leur visage. Pas d’histoire, pas de justification. Seulement un regard.',
       p4: 'Lisez bien les titres. La différence est infime. Ce qui se cache derrière, non.',
-      begin: 'Commencer la série →', prev: '← Précédent', next: 'Suivant →', restart: 'Retour au début',
+      close: 'Fermer', enlarge: 'Agrandir le portrait', seeAll: 'Voir tous les portraits', begin: 'Commencer la série →', prev: '← Précédent', next: 'Suivant →', restart: 'Retour au début',
       gallery: 'Galerie', closeGallery: 'Fermer la galerie', portrait: 'Portrait', from: 'de la série Infidélité', nav: 'Portraits'
     }
   };
@@ -199,30 +244,73 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
     if (h === 'galerij') return { view: 'gallery' };
+    if (h === 'slot') return { view: 'coda' };
     var n = parseInt(h, 10);
     if (n >= 1 && n <= N) return { view: 'portrait', i: n - 1 };
     return { view: 'landing' };
   }
   function go(hash) { location.hash = hash; }
 
+  var lbI = -1, lbReturn = null;
+  function showLb() {
+    var t = TXT[lang];
+    $('lbimg').src = src(lbI);
+    $('lbimg').alt = t.portrait + ' ' + (lbI + 1) + ' ' + t.from;
+    $('lbcap').textContent = title(lbI);
+    $('lbx').setAttribute('aria-label', t.close);
+    $('lbl').setAttribute('aria-label', t.prev.replace(/[←→]/g, '').trim());
+    $('lbr').setAttribute('aria-label', t.next.replace(/[←→]/g, '').trim());
+    $('lbl').hidden = lbI === 0;
+    $('lbr').hidden = lbI === N - 1;
+  }
+  function openLb(i, from, light) {
+    lbI = i; lbReturn = from || document.activeElement;
+    $('lb').classList.toggle('light', !!light);
+    showLb();
+    $('lb').hidden = false; document.body.classList.add('lbopen');
+    $('lbx').focus();
+  }
+  function closeLb() {
+    if (lbI < 0) return;
+    lbI = -1; $('lb').hidden = true; document.body.classList.remove('lbopen');
+    if (lbReturn && lbReturn.focus) lbReturn.focus();
+  }
+  function stepLb(d) { var k = lbI + d; if (k >= 0 && k < N) { lbI = k; showLb(); } }
+
   function build() {
+    $('pzoom').addEventListener('click', function () { var r = route(); if (r.view === 'portrait') openLb(r.i, this, true); });
+    $('lbx').addEventListener('click', closeLb);
+    $('lbl').addEventListener('click', function () { stepLb(-1); });
+    $('lbr').addEventListener('click', function () { stepLb(1); });
+    $('lb').addEventListener('click', function (e) { if (e.target === this) closeLb(); });
+    $('lb').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(this.querySelectorAll('button'), function (b) { return !b.hidden; });
+        var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
     var mosaic = $('mosaic'), grid = $('grid');
     for (var i = 0; i < N; i++) {
       var m = document.createElement('img');
       m.src = src(i); m.alt = ''; m.loading = 'lazy'; m.width = 200; m.height = 200;
       mosaic.appendChild(m);
+      var f = m.cloneNode(); f.src = src(i); $('faces').appendChild(f);
       var b = document.createElement('button');
       b.className = 'tile'; b.dataset.i = i;
       b.innerHTML = '<img loading="lazy" alt="" width="400" height="400"><span></span>';
       b.querySelector('img').src = src(i);
-      b.addEventListener('click', function () { go('/' + (+this.dataset.i + 1)); });
+      b.addEventListener('click', function () { openLb(+this.dataset.i, this); });
       grid.appendChild(b);
     }
     $('home').addEventListener('click', function () { go(''); });
     $('begin').addEventListener('click', function () { go('/1'); });
     $('restart').addEventListener('click', function () { go(''); });
     $('prev').addEventListener('click', function () { var r = route(); go(r.i > 0 ? '/' + r.i : ''); });
-    $('next').addEventListener('click', function () { var r = route(); go('/' + (r.i + 2)); });
+    $('next').addEventListener('click', function () { var r = route(); go(r.i === N - 1 ? '/slot' : '/' + (r.i + 2)); });
+    $('seeall').addEventListener('click', function () { go('/galerij'); });
+    $('again').addEventListener('click', function () { go(''); });
     $('gal').addEventListener('click', function () {
       var r = route();
       if (r.view === 'gallery') history.length > 1 ? history.back() : go('');
@@ -236,19 +324,25 @@
       });
     });
     document.addEventListener('keydown', function (e) {
+      if (lbI >= 0) {
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowRight') stepLb(1);
+        if (e.key === 'ArrowLeft') stepLb(-1);
+        return;
+      }
       var r = route();
       if (r.view !== 'portrait' || e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowRight' && r.i < N - 1) go('/' + (r.i + 2));
+      if (e.key === 'ArrowRight') go(r.i < N - 1 ? '/' + (r.i + 2) : '/slot');
       if (e.key === 'ArrowLeft') go(r.i > 0 ? '/' + r.i : '');
     });
-    window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+    window.addEventListener('hashchange', function () { closeLb(); render(); window.scrollTo(0, 0); });
   }
 
   function render() {
     var t = TXT[lang], r = route();
     document.documentElement.lang = lang;
     document.title = t.series + ' · ImagineLife';
-    document.body.classList.toggle('dark', r.view === 'landing');
+    document.body.classList.toggle('dark', r.view === 'landing' || r.view === 'coda');
     document.querySelectorAll('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
     });
@@ -261,6 +355,7 @@
     $('landing').hidden = r.view !== 'landing';
     $('portrait').hidden = r.view !== 'portrait';
     $('gallery').hidden = r.view !== 'gallery';
+    $('coda').hidden = r.view !== 'coda';
 
     $('kicker').textContent = t.kicker; $('title').textContent = t.series;
     $('p1').textContent = t.p1; $('p2').textContent = t.p2; $('p3').textContent = t.p3; $('p4').textContent = t.p4;
@@ -271,21 +366,29 @@
       img.src = src(r.i);
       img.alt = t.portrait + ' ' + (r.i + 1) + ' ' + t.from;
       $('pcap').textContent = title(r.i);
+      $('pzoom').setAttribute('aria-label', t.enlarge);
       $('prev').textContent = t.prev;
       $('next').textContent = t.next;
       $('restart').textContent = t.restart;
-      $('next').hidden = r.i === N - 1;
-      $('restart').hidden = r.i !== N - 1;
+      $('next').hidden = false;
+      $('restart').hidden = true;
       document.querySelector('nav.pager').setAttribute('aria-label', t.nav);
       if (r.i < N - 1) { var pre = new Image(); pre.src = src(r.i + 1); }
     }
 
+    if (lbI >= 0) showLb();
     $('gtitle').textContent = t.all;
     var c = CODA[lang];
     $('ch').textContent = c.h;
     $('cp').innerHTML = '';
     c.p.forEach(function (txt) { var el = document.createElement('p'); el.textContent = txt; $('cp').appendChild(el); });
     $('cl').textContent = c.last;
+    $('eh').textContent = c.h;
+    $('ep').innerHTML = '';
+    c.p.forEach(function (txt) { var el = document.createElement('p'); el.textContent = txt; $('ep').appendChild(el); });
+    $('el').textContent = c.last;
+    $('seeall').textContent = t.seeAll;
+    $('again').textContent = t.restart;
     document.querySelectorAll('.tile').forEach(function (b) {
       var i = +b.dataset.i;
       b.querySelector('span').textContent = title(i);
