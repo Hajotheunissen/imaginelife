@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontrouw · ImagineLife</title>
+<meta name="description" content="Ontrouw – een reeks portretten. ImagineLife, 2026.">
+<meta property="og:title" content="Ontrouw · ImagineLife">
+<meta property="og:description" content="Een reeks portretten. Lees de titels goed.">
+<meta property="og:image" content="img/01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ink: #1F1A17; --muted: #6E625A; --line: #E4E1DE; --bg: #FFFFFF;
+    --rose: #D9899B; --accent: #8A4B45;
+    --serif: 'Newsreader', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+  body.dark { --ink: #F7F2EE; --muted: #A79C94; --line: #3A322D; --bg: #15110F; --accent: #D9899B; }
+  button { font: inherit; }
+  .mono { font-family: var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 18px clamp(20px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .home { background: none; border: none; padding: 10px 0; cursor: pointer; color: var(--ink); font-size: 13px; }
+  .tools { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .langs { display: flex; gap: 4px; }
+  .langs button { background: none; border: 1px solid transparent; min-height: 36px; min-width: 40px; padding: 6px 9px;
+    cursor: pointer; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; }
+  .langs button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .gal { background: none; border: none; padding: 10px 0; cursor: pointer; color: var(--accent); font-size: 13px;
+    text-decoration: underline; text-underline-offset: 4px; }
+  .count { color: var(--muted); font-size: 13px; }
+
+  /* Landing */
+  .mosaic { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mosaic img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); opacity: 0.8; background: #241E1B; }
+  .landing { max-width: 960px; margin: 0 auto; padding: clamp(56px, 8vw, 112px) 24px 128px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 44px; }
+  .kicker { margin: 0; color: var(--rose); font-size: 12px; letter-spacing: 0.2em; }
+  h1 { margin: 0; font-size: clamp(72px, 14vw, 200px); line-height: 0.85; font-weight: 300; letter-spacing: -0.04em; }
+  .story { max-width: 620px; display: flex; flex-direction: column; gap: 18px; font-size: clamp(18px, 2vw, 20px); line-height: 1.7; color: #CFC5BE; }
+  .story p { margin: 0; }
+  .story .hook { margin-top: 12px; font-style: italic; font-size: clamp(20px, 2.2vw, 22px); color: #F7F2EE; }
+  .begin { min-height: 52px; padding: 16px 34px; background: var(--rose); color: #15110F; border: none; cursor: pointer; font-size: 13px; }
+
+  /* Portrait */
+  .portrait { max-width: 820px; margin: 0 auto; padding: clamp(20px, 3vw, 36px) 24px 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .portrait figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; }
+  .fit { width: min(100%, max(300px, calc(100svh - 280px))); }
+  .portrait img { aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #EEE; }
+  .portrait figcaption { text-align: center; font-size: 19px; font-style: italic; font-weight: 300; line-height: 1.3; }
+  nav.pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); }
+  .btn { min-height: 48px; padding: 14px 26px; cursor: pointer; font-size: 13px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: #FFFFFF; border: none; }
+  .btn.rose { background: var(--accent); color: #FFFFFF; border: none; }
+
+  /* Gallery */
+  .gallery { max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px 96px; display: flex; flex-direction: column; gap: 32px; }
+  .gallery h2 { margin: 0; font-size: clamp(36px, 5vw, 56px); font-weight: 300; letter-spacing: -0.02em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 42vw), 1fr)); gap: 28px 20px; }
+  .tile { background: none; border: none; padding: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+  .tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #EEE; }
+  .tile span { font-size: 14px; font-style: italic; font-weight: 300; line-height: 1.35; }
+
+  img { height: auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <button class="home mono" id="home"></button>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Taal / Language / Langue">
+      <button data-lang="nl" aria-label="Nederlands">NL</button>
+      <button data-lang="en" aria-label="English">EN</button>
+      <button data-lang="fr" aria-label="Français">FR</button>
+    </div>
+    <button class="gal mono" id="gal"></button>
+    <span class="count mono" id="count"></span>
+  </div>
+</header>
+
+<main id="landing">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="landing">
+    <p class="kicker mono" id="kicker"></p>
+    <h1 id="title"></h1>
+    <div class="story">
+      <p id="p1"></p><p id="p2"></p><p id="p3"></p><p class="hook" id="p4"></p>
+    </div>
+    <button class="begin mono" id="begin"></button>
+  </div>
+</main>
+
+<main id="portrait" hidden>
+  <div class="portrait">
+    <figure>
+      <img id="pimg" class="fit" alt="" width="1024" height="1024">
+      <figcaption id="pcap"></figcaption>
+    </figure>
+    <nav class="pager fit" aria-label="Portretten">
+      <button class="btn ghost mono" id="prev"></button>
+      <button class="btn solid mono" id="next"></button>
+      <button class="btn rose mono" id="restart" hidden></button>
+    </nav>
+  </div>
+</main>
+
+<main id="gallery" hidden>
+  <div class="gallery">
+    <h2 id="gtitle"></h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  // Volgorde van de reeks; titels per serie met vaste nummering.
+  // I = Ik ben ontrouw geweest (3), Q = Schaamte over ontrouw? (6), S = Schaamte over ontrouw (11)
+  var SERIES = [
+    ['I', 1], ['I', 2], ['Q', 1], ['I', 3],
+    ['Q', 2], ['Q', 3], ['Q', 4], ['Q', 5], ['Q', 6],
+    ['S', 1], ['S', 2], ['S', 3], ['S', 4], ['S', 5], ['S', 6], ['S', 7], ['S', 8], ['S', 9], ['S', 10], ['S', 11]
+  ];
+  var TOTAL = { I: 3, Q: 6, S: 11 };
+  var N = SERIES.length;
+
+  var TXT = {
+    nl: {
+      series: 'Ontrouw', kicker: 'Een reeks portretten · 2026', all: 'Alle portretten',
+      S: 'Schaamte over ontrouw', Q: 'Schaamte over ontrouw?', I: 'Ik ben ontrouw geweest',
+      p1: 'Ze stelt steeds dezelfde vraag. Niet of het mag, niet waarom, alleen: ben je ooit ontrouw geweest?',
+      p2: 'Sommigen konden haar daarna niet meer aankijken. Anderen keken recht in de lens, alsof er niets te verbergen viel. Een paar leken het zelf nog niet te weten.',
+      p3: 'Onze virtuele cameravrouw legde vast wat er van hun gezicht overbleef. Geen verhaal, geen verantwoording. Alleen een blik.',
+      p4: 'Lees de titels goed. Het verschil is klein. Wat erachter zit niet.',
+      begin: 'Begin de reeks →', prev: '← Vorige', next: 'Volgende →', restart: 'Terug naar het begin',
+      gallery: 'Galerij', closeGallery: 'Sluit galerij', portrait: 'Portret', from: 'uit de reeks Ontrouw', nav: 'Portretten'
+    },
+    en: {
+      series: 'Infidelity', kicker: 'A series of portraits · 2026', all: 'All portraits',
+      S: 'Being ashamed about infidelity', Q: 'Being ashamed about infidelity?', I: 'I have been unfaithful',
+      p1: 'She keeps asking the same question. Not whether it is allowed, not why. Just: have you ever been unfaithful?',
+      p2: 'Some could no longer look at her afterwards. Others looked straight into the lens, as if there was nothing to hide. A few did not seem to know yet themselves.',
+      p3: 'Our virtual camerawoman captured what was left of their faces. No story, no justification. Just a look.',
+      p4: 'Read the titles carefully. The difference is small. What lies behind it is not.',
+      begin: 'Begin the series →', prev: '← Previous', next: 'Next →', restart: 'Back to the start',
+      gallery: 'Gallery', closeGallery: 'Close gallery', portrait: 'Portrait', from: 'from the series Infidelity', nav: 'Portraits'
+    },
+    fr: {
+      series: 'Infidélité', kicker: 'Une série de portraits · 2026', all: 'Tous les portraits',
+      S: 'Avoir honte de l’infidélité', Q: 'Avoir honte de l’infidélité\u202F?', I: 'J’ai été infidèle',
+      p1: 'Elle pose toujours la même question. Pas si c’est permis, pas pourquoi. Seulement\u00A0: avez-vous déjà été infidèle\u202F?',
+      p2: 'Certains ne pouvaient plus la regarder ensuite. D’autres fixaient l’objectif, comme s’il n’y avait rien à cacher. Quelques-uns semblaient ne pas encore le savoir eux-mêmes.',
+      p3: 'Notre photographe virtuelle a saisi ce qui restait de leur visage. Pas d’histoire, pas de justification. Seulement un regard.',
+      p4: 'Lisez bien les titres. La différence est infime. Ce qui se cache derrière, non.',
+      begin: 'Commencer la série →', prev: '← Précédent', next: 'Suivant →', restart: 'Retour au début',
+      gallery: 'Galerie', closeGallery: 'Fermer la galerie', portrait: 'Portrait', from: 'de la série Infidélité', nav: 'Portraits'
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function src(i) { return 'img/' + pad(i + 1) + '.jpg'; }
+
+  var lang = 'nl';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('ontrouw-lang');
+    var nav = (navigator.language || '').slice(0, 2);
+    lang = TXT[q] ? q : TXT[saved] ? saved : TXT[nav] ? nav : 'nl';
+  } catch (e) {}
+
+  function title(i) {
+    var t = TXT[lang], s = SERIES[i];
+    return '2026 | ' + t[s[0]] + ' (' + s[1] + '/' + TOTAL[s[0]] + ')';
+  }
+
+  // Route: '' = landing, '#/1'..'#/20' = portret, '#/galerij' = galerij
+  function route() {
+    var h = location.hash.replace(/^#\/?/, '');
+    if (h === 'galerij') return { view: 'gallery' };
+    var n = parseInt(h, 10);
+    if (n >= 1 && n <= N) return { view: 'portrait', i: n - 1 };
+    return { view: 'landing' };
+  }
+  function go(hash) { location.hash = hash; }
+
+  function build() {
+    var mosaic = $('mosaic'), grid = $('grid');
+    for (var i = 0; i < N; i++) {
+      var m = document.createElement('img');
+      m.src = src(i); m.alt = ''; m.loading = 'lazy'; m.width = 200; m.height = 200;
+      mosaic.appendChild(m);
+      var b = document.createElement('button');
+      b.className = 'tile'; b.dataset.i = i;
+      b.innerHTML = '<img loading="lazy" alt="" width="400" height="400"><span></span>';
+      b.querySelector('img').src = src(i);
+      b.addEventListener('click', function () { go('/' + (+this.dataset.i + 1)); });
+      grid.appendChild(b);
+    }
+    $('home').addEventListener('click', function () { go(''); });
+    $('begin').addEventListener('click', function () { go('/1'); });
+    $('restart').addEventListener('click', function () { go(''); });
+    $('prev').addEventListener('click', function () { var r = route(); go(r.i > 0 ? '/' + r.i : ''); });
+    $('next').addEventListener('click', function () { var r = route(); go('/' + (r.i + 2)); });
+    $('gal').addEventListener('click', function () {
+      var r = route();
+      if (r.view === 'gallery') history.length > 1 ? history.back() : go('');
+      else go('/galerij');
+    });
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        lang = b.dataset.lang;
+        try { localStorage.setItem('ontrouw-lang', lang); } catch (e) {}
+        render();
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      var r = route();
+      if (r.view !== 'portrait' || e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowRight' && r.i < N - 1) go('/' + (r.i + 2));
+      if (e.key === 'ArrowLeft') go(r.i > 0 ? '/' + r.i : '');
+    });
+    window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  }
+
+  function render() {
+    var t = TXT[lang], r = route();
+    document.documentElement.lang = lang;
+    document.title = t.series + ' · ImagineLife';
+    document.body.classList.toggle('dark', r.view === 'landing');
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+
+    $('home').textContent = 'ImagineLife · ' + t.series;
+    $('gal').hidden = r.view === 'landing';
+    $('gal').textContent = r.view === 'gallery' ? t.closeGallery : t.gallery;
+    $('count').textContent = r.view === 'portrait' ? pad(r.i + 1) + ' / ' + pad(N) : '';
+
+    $('landing').hidden = r.view !== 'landing';
+    $('portrait').hidden = r.view !== 'portrait';
+    $('gallery').hidden = r.view !== 'gallery';
+
+    $('kicker').textContent = t.kicker; $('title').textContent = t.series;
+    $('p1').textContent = t.p1; $('p2').textContent = t.p2; $('p3').textContent = t.p3; $('p4').textContent = t.p4;
+    $('begin').textContent = t.begin;
+
+    if (r.view === 'portrait') {
+      var img = $('pimg');
+      img.src = src(r.i);
+      img.alt = t.portrait + ' ' + (r.i + 1) + ' ' + t.from;
+      $('pcap').textContent = title(r.i);
+      $('prev').textContent = t.prev;
+      $('next').textContent = t.next;
+      $('restart').textContent = t.restart;
+      $('next').hidden = r.i === N - 1;
+      $('restart').hidden = r.i !== N - 1;
+      document.querySelector('nav.pager').setAttribute('aria-label', t.nav);
+      if (r.i < N - 1) { var pre = new Image(); pre.src = src(r.i + 1); }
+    }
+
+    $('gtitle').textContent = t.all;
+    document.querySelectorAll('.tile').forEach(function (b) {
+      var i = +b.dataset.i;
+      b.querySelector('span').textContent = title(i);
+      b.setAttribute('aria-label', t.portrait + ' ' + (i + 1) + ': ' + title(i));
+    });
+  }
+
+  build();
+  render();
+})();
+</script>
+</body>
+</html>
