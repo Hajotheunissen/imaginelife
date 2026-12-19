@@ -28,6 +28,9 @@
   header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     padding: 18px clamp(20px, 4vw, 48px); border-bottom: 1px solid var(--line); }
   .home { background: none; border: none; padding: 10px 0; cursor: pointer; color: var(--ink); font-size: 13px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .brand a { color: var(--ink); text-decoration: none; padding: 10px 0; }
+  .brand a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .tools { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .langs { display: flex; gap: 4px; }
   .langs button { background: none; border: 1px solid transparent; min-height: 36px; min-width: 40px; padding: 6px 9px;
@@ -105,7 +108,7 @@
 </head>
 <body>
 <header>
-  <button class="home mono" id="home"></button>
+  <div class="brand mono"><a href="https://www.imaginelife.biz" id="brand">ImagineLife</a><span aria-hidden="true">·</span><button class="home mono" id="home"></button></div>
   <div class="tools">
     <div class="langs" role="group" aria-label="Taal / Language / Langue">
       <button data-lang="nl" aria-label="Nederlands">NL</button>
@@ -195,7 +198,7 @@
       p1: 'Ze stelt steeds dezelfde vraag. Niet of het mag, niet waarom, alleen: ben je ooit ontrouw geweest?',
       p2: 'Sommigen konden haar daarna niet meer aankijken. Anderen keken recht in de lens, alsof er niets te verbergen viel. Een paar leken het zelf nog niet te weten.',
       p3: 'Onze virtuele cameravrouw legde vast wat er van hun gezicht overbleef. Geen verhaal, geen verantwoording. Alleen een blik.',
-      p4: 'Lees de titels goed. Het verschil is klein. Wat erachter zit niet.',
+      p4: 'Lees de titels goed. Het verschil is klein. Wat erachter zit mogelijk niet.',
       close: 'Sluiten', enlarge: 'Vergroot portret', seeAll: 'Bekijk alle portretten', begin: 'Begin de reeks →', prev: '← Vorige', next: 'Volgende →', restart: 'Terug naar het begin',
       gallery: 'Galerij', closeGallery: 'Sluit galerij', portrait: 'Portret', from: 'uit de reeks Ontrouw', nav: 'Portretten'
     },
@@ -205,7 +208,7 @@
       p1: 'She keeps asking the same question. Not whether it is allowed, not why. Just: have you ever been unfaithful?',
       p2: 'Some could no longer look at her afterwards. Others looked straight into the lens, as if there was nothing to hide. A few did not seem to know yet themselves.',
       p3: 'Our virtual camerawoman captured what was left of their faces. No story, no justification. Just a look.',
-      p4: 'Read the titles carefully. The difference is small. What lies behind it is not.',
+      p4: 'Read the titles carefully. The difference is small. What lies behind maybe not.',
       close: 'Close', enlarge: 'Enlarge portrait', seeAll: 'See all portraits', begin: 'Begin the series →', prev: '← Previous', next: 'Next →', restart: 'Back to the start',
       gallery: 'Gallery', closeGallery: 'Close gallery', portrait: 'Portrait', from: 'from the series Infidelity', nav: 'Portraits'
     },
@@ -215,7 +218,7 @@
       p1: 'Elle pose toujours la même question. Pas si c’est permis, pas pourquoi. Seulement\u00A0: avez-vous déjà été infidèle\u202F?',
       p2: 'Certains ne pouvaient plus la regarder ensuite. D’autres fixaient l’objectif, comme s’il n’y avait rien à cacher. Quelques-uns semblaient ne pas encore le savoir eux-mêmes.',
       p3: 'Notre photographe virtuelle a saisi ce qui restait de leur visage. Pas d’histoire, pas de justification. Seulement un regard.',
-      p4: 'Lisez bien les titres. La différence est infime. Ce qui se cache derrière, non.',
+      p4: 'Lisez bien les titres. La différence est infime. Ce qui se cache derrière, peut-être pas.',
       close: 'Fermer', enlarge: 'Agrandir le portrait', seeAll: 'Voir tous les portraits', begin: 'Commencer la série →', prev: '← Précédent', next: 'Suivant →', restart: 'Retour au début',
       gallery: 'Galerie', closeGallery: 'Fermer la galerie', portrait: 'Portrait', from: 'de la série Infidélité', nav: 'Portraits'
     }
@@ -294,7 +297,7 @@
     var mosaic = $('mosaic'), grid = $('grid');
     for (var i = 0; i < N; i++) {
       var m = document.createElement('img');
-      m.src = src(i); m.alt = ''; m.loading = 'lazy'; m.width = 200; m.height = 200;
+      m.src = src(i); m.alt = ''; m.width = 200; m.height = 200;
       mosaic.appendChild(m);
       var f = m.cloneNode(); f.src = src(i); $('faces').appendChild(f);
       var b = document.createElement('button');
@@ -347,7 +350,7 @@
       b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
     });
 
-    $('home').textContent = 'ImagineLife · ' + t.series;
+    $('home').textContent = t.series;
     $('gal').hidden = r.view === 'landing';
     $('gal').textContent = r.view === 'gallery' ? t.closeGallery : t.gallery;
     $('count').textContent = r.view === 'portrait' ? pad(r.i + 1) + ' / ' + pad(N) : '';
