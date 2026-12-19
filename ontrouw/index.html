@@ -70,12 +70,11 @@
   .tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #EEE; }
   .tile span { font-size: 14px; font-style: italic; font-weight: 300; line-height: 1.35; }
 
-  /* Epilogue */
-  .epilogue { max-width: 640px; margin: 0 auto; padding-top: 72px; border-top: 1px solid var(--line); font-size: clamp(17px, 1.9vw, 20px); line-height: 1.85; }
-  .epilogue h3 { margin: 0 0 2em; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 400; color: var(--muted); }
-  .epilogue p { margin: 0 0 1.5em; }
-  .epilogue p:last-child { margin-bottom: 0; }
-
+  .coda { max-width: 640px; width: 100%; margin: 48px auto 0; border-top: 1px solid var(--line); padding-top: 48px;
+    display: flex; flex-direction: column; gap: 18px; font-size: clamp(18px, 2vw, 19px); line-height: 1.7; }
+  .coda h3 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 32px); font-style: italic; font-weight: 300; }
+  .coda p { margin: 0; }
+  .coda .last { margin-top: 16px; font-style: italic; font-size: clamp(20px, 2.2vw, 22px); }
   img { height: auto; }
   [hidden] { display: none !important; }
 </style>
@@ -124,39 +123,11 @@
   <div class="gallery">
     <h2 id="gtitle"></h2>
     <div class="grid" id="grid"></div>
-    <div class="epilogue" data-lang="nl" hidden>
-      <h3>Na het laatste portret</h3>
-      <p>Ik stel overal dezelfde vraag. Het antwoord verschilt niet, alleen het decor.</p>
-      <p>In Parijs heet het een <em>cinq à sept</em>. In sommige landen staat er nog altijd een straf op. Elders haalt men de schouders op. Maar in elke taal komt het moment waarop een gezicht moet kiezen: wegkijken of terugkijken.</p>
-      <p>Ontrouw is zo oud als de belofte. Het gaat zelden over een ander. Het gaat over een versie van jezelf die je kwijt was: lichter, nieuwsgieriger, nog niet gekend. Wie die terugvindt, in een hotelkamer in een stad waar niemand je kent, betaalt daarna met een geheim. En wie een geheim heeft, woont in twee huizen en is in geen van beide helemaal thuis.</p>
-      <p>Sommigen schamen zich. Schuld zegt: ik heb iets verkeerd gedaan. Schaamte zegt: ik ben verkeerd. Daarom kijken zij weg.</p>
-      <p>Anderen weten niet of ze zich moeten schamen. Ze hebben liefgehad, alleen niet waar het hoorde.</p>
-      <p>En een enkeling zegt het gewoon. Niet om vergeving te vragen, maar om weer in één huis te wonen.</p>
-      <p>Ik oordeel niet. Ik kijk.</p>
-      <p>Ik stel overal dezelfde vraag. Nu stel ik hem aan u.</p>
-    </div>
-    <div class="epilogue" data-lang="en" hidden>
-      <h3>After the last portrait</h3>
-      <p>I ask the same question everywhere. The answer does not vary, only the setting.</p>
-      <p>In Paris it is called a <em>cinq à sept</em>. In some countries there is still a legal penalty. Elsewhere, people shrug. But in every language comes the moment when a face must choose: to look away or to look back.</p>
-      <p>Infidelity is as old as the promise. It rarely concerns another person. It concerns a version of yourself that you had lost: lighter, more curious, not yet fully known. Those who find it again, in a hotel room in a city where no one knows them, pay afterwards with a secret. And whoever carries a secret lives in two houses and is not entirely at home in either.</p>
-      <p>Some feel shame. Guilt says: I did something wrong. Shame says: I am wrong. That is why they look away.</p>
-      <p>Others do not know whether they should feel ashamed. They have loved, only not where they were supposed to.</p>
-      <p>And a few simply say it. Not to ask forgiveness, but to live in one house again.</p>
-      <p>I do not judge. I look.</p>
-      <p>I ask the same question everywhere. Now I ask it of you.</p>
-    </div>
-    <div class="epilogue" data-lang="fr" hidden>
-      <h3>Après le dernier portrait</h3>
-      <p>Je pose partout la même question. La réponse ne change pas, seulement le décor.</p>
-      <p>À Paris, on l'appelle le <em>cinq à sept</em>. Dans certains pays, il y a encore une peine prévue. Ailleurs, on hausse les épaules. Mais dans chaque langue vient le moment où un visage doit choisir&#8239;: détourner les yeux ou les poser sur vous.</p>
-      <p>L'infidélité est aussi vieille que la promesse. Il s'agit rarement d'une autre personne. Il s'agit d'une version de soi-même qu'on avait perdue&#8239;: plus légère, plus curieuse, pas encore tout à fait connue. Qui la retrouve, dans une chambre d'hôtel dans une ville où personne ne vous connaît, paie ensuite d'un secret. Et celui qui a un secret vit dans deux maisons et n'est tout à fait chez lui dans aucune des deux.</p>
-      <p>Certains ont honte. La culpabilité dit&#8239;: j'ai fait quelque chose de mal. La honte dit&#8239;: je suis quelque chose de mal. C'est pourquoi ils détournent les yeux.</p>
-      <p>D'autres ne savent pas s'ils devraient avoir honte. Ils ont aimé, seulement pas là où il le fallait.</p>
-      <p>Et quelques-uns le disent simplement. Non pour demander pardon, mais pour vivre de nouveau dans une seule maison.</p>
-      <p>Je ne juge pas. Je regarde.</p>
-      <p>Je pose partout la même question. À présent, je vous la pose.</p>
-    </div>
+    <section class="coda" aria-labelledby="ch">
+      <h3 id="ch"></h3>
+      <div id="cp" style="display: flex; flex-direction: column; gap: 18px"></div>
+      <p class="last" id="cl"></p>
+    </section>
   </div>
 </main>
 
@@ -204,6 +175,8 @@
       gallery: 'Galerie', closeGallery: 'Fermer la galerie', portrait: 'Portrait', from: 'de la série Infidélité', nav: 'Portraits'
     }
   };
+
+  var CODA = {"nl": {"h": "Na het laatste portret", "p": ["Ik stel overal dezelfde vraag. Het antwoord verschilt niet, alleen het decor.", "In Parijs heet het een cinq à sept. In sommige landen staat er nog altijd een straf op. Elders haalt men de schouders op. Maar in elke taal komt het moment waarop een gezicht moet kiezen: wegkijken of terugkijken.", "Ontrouw is zo oud als de belofte. Het gaat zelden over een ander. Het gaat over een versie van jezelf die je kwijt was: lichter, nieuwsgieriger, nog niet gekend. Wie die terugvindt, in een hotelkamer in een stad waar niemand je kent, betaalt daarna met een geheim. En wie een geheim heeft, woont in twee huizen en is in geen van beide helemaal thuis.", "Sommigen schamen zich. Schuld zegt: ik heb iets verkeerd gedaan. Schaamte zegt: ik ben verkeerd. Daarom kijken zij weg.", "Anderen weten niet of ze zich moeten schamen. Ze hebben liefgehad, alleen niet waar het hoorde.", "En een enkeling zegt het gewoon. Niet om vergeving te vragen, maar om weer in één huis te wonen.", "Ik oordeel niet. Ik kijk."], "last": "Ik stel overal dezelfde vraag. Nu stellen we ’m aan jou."}, "en": {"h": "After the last portrait", "p": ["I ask the same question everywhere. The answer never changes, only the setting.", "In Paris they call it a cinq à sept. In some countries it is still punishable by law. Elsewhere people shrug. But in every language there comes a moment when a face has to choose: to look away, or to look back.", "Infidelity is as old as the promise. It is rarely about someone else. It is about a version of yourself you had lost: lighter, more curious, not yet known. Whoever finds it again, in a hotel room in a city where no one knows you, pays for it afterwards with a secret. And whoever keeps a secret lives in two houses and is fully at home in neither.", "Some are ashamed. Guilt says: I did something wrong. Shame says: I am wrong. That is why they look away.", "Others do not know whether they should be ashamed. They loved, just not where they were supposed to.", "And a few simply say it. Not to ask for forgiveness, but to live in one house again.", "I do not judge. I look."], "last": "I ask the same question everywhere. Now we are asking you."}, "fr": {"h": "Après le dernier portrait", "p": ["Je pose partout la même question. La réponse ne change pas, seul le décor change.", "À Paris, on appelle ça un cinq à sept. Dans certains pays, c’est encore puni par la loi. Ailleurs, on hausse les épaules. Mais dans toutes les langues vient le moment où un visage doit choisir : détourner le regard ou le soutenir.", "L’infidélité est aussi vieille que la promesse. Elle concerne rarement quelqu’un d’autre. Elle concerne une version de soi qu’on avait perdue : plus légère, plus curieuse, pas encore connue. Celui qui la retrouve, dans une chambre d’hôtel d’une ville où personne ne le connaît, la paie ensuite d’un secret. Et qui porte un secret habite deux maisons, sans être vraiment chez soi dans aucune.", "Certains ont honte. La culpabilité dit : j’ai mal agi. La honte dit : je suis mauvais. C’est pourquoi ils détournent le regard.", "D’autres ne savent pas s’ils doivent avoir honte. Ils ont aimé, simplement pas là où il le fallait.", "Et quelques-uns le disent, tout simplement. Non pour demander pardon, mais pour habiter à nouveau une seule maison.", "Je ne juge pas. Je regarde."], "last": "Je pose partout la même question. Maintenant, nous vous la posons."}};
 
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -308,7 +281,11 @@
     }
 
     $('gtitle').textContent = t.all;
-    document.querySelectorAll('.epilogue').forEach(function (el) { el.hidden = el.dataset.lang !== lang; });
+    var c = CODA[lang];
+    $('ch').textContent = c.h;
+    $('cp').innerHTML = '';
+    c.p.forEach(function (txt) { var el = document.createElement('p'); el.textContent = txt; $('cp').appendChild(el); });
+    $('cl').textContent = c.last;
     document.querySelectorAll('.tile').forEach(function (b) {
       var i = +b.dataset.i;
       b.querySelector('span').textContent = title(i);
